@@ -1,27 +1,23 @@
 # Oen Bank
 
-A starter project with a Spring Boot API and an Angular frontend.
+Proyecto intermodular CFGS Desarrollo de Aplicaciones Web (DAW). 
+UNIR 2026/2027
 
-## Requirements
 
-- Java 17 or newer
-- Maven 3.6.3 or newer
-- Node.js 20.19 or newer and npm
+## Spring
 
-## Run the Spring Boot API
-
-From the project root:
+En la carpeta raiz:
 
 ```sh
 cd backend
 mvn spring-boot:run
 ```
 
-The API responds at <http://localhost:8080/api/hello>.
+API <http://localhost:8080/api/hello>.
 
-## Run the Angular app
+## Angular app
 
-In another terminal, from the project root:
+En la carpeta raiz:
 
 ```sh
 cd frontend
@@ -29,4 +25,4 @@ npm install
 npm start
 ```
 
-Open <http://localhost:4200>.
+<http://localhost:4200>.
