@@ -1,0 +1,15 @@
+# Java / Maven
+backend/target/
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Archivos de entorno local e IDE
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
