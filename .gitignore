@@ -6,7 +6,7 @@ frontend/node_modules/
 frontend/dist/
 frontend/.angular/
 
-# Archivos de entorno local e IDE
+# Local environment and IDE files
 .env
 .env.*
 !.env.example

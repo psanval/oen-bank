@@ -15,7 +15,7 @@
     <artifactId>oen-bank-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>oen-bank-backend</name>
-    <description>API de ejemplo de Spring Boot</description>
+    <description>Spring Boot hello-world API</description>
 
     <properties>
         <java.version>17</java.version>
