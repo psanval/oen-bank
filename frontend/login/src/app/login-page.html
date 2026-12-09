@@ -1,0 +1,191 @@
+<!-- CONTENEDOR PRINCIPAL-->
+<div class="contenedor-principal">
+
+  <!-- Estos dos divs son luz blancos muy borrosos + ondas de luz -->
+  <div class="resplandor resplandor-superior"></div>
+  <div class="resplandor-superior desenfoque"></div>
+
+  <!-- Línea ondulada de arriba izquierda a abajo derecha -->
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="onda">
+    <path
+      d="M -100 150 C 500 340, 520 -40, 920 380 C 1180 650, 1320 760, 1520 860"
+      fill="none"
+      stroke="rgba(255,255,255,0.70)"
+      stroke-width="75"
+      stroke-linecap="round"
+      class="onda-path"/>
+  </svg>
+</div>
+
+<!--ESTA LINEA ES MAIN PARA EMPUJAR EL FOOTER PARA QUE QUEDE ABAJO-->
+<div class="shell">
+
+<header class="header">
+    <!--LOGO-->
+  <div class="logo">
+    <img src="/Imagotipo_sin_fondo.png" alt="Logo OENBanck" class="logo-img"/>
+  </div>
+  <!--DESPLEGABLE DE LA IZQUIERDA-->
+  <details class="menu">
+  <!--DISEÑO DE LA PILDORA DEL DESPLEGABLE-->
+  <summary class="menu-desplegable">
+    <!--ESTO ES PARA EL DIBUJO DE EL SOL-->
+    <svg class="menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34
+      17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+    <!-- Flecha que gira al abrir -->
+    <svg class="menu-arrow" fill="none" viewBox="0 0 24 24"
+    stroke="currentColor" stroke-width="2">
+      <path d="m10 9 6 6 6-6" />
+    </svg>
+  </summary>
+
+  <div class="menu-list group">
+    <button type="button" class="options option-active">
+      <span>☀️</span> Claro
+    </button>
+    <button type="button" class="options option-idle">
+      <span>🌙</span> Oscuro
+    </button>
+    <button type="button" class="options option-idle">
+      <span>💻</span> Sistema
+    </button>
+  </div>
+</details>
+</header>
+
+<main class="main">
+  <!--TARJETA-->
+  <div class="login-card">
+    <!--CONTENIDO PRINCIPAL-->
+    <div class="header-login">
+      <h1 class="title">
+        Accede a tu banca
+      </h1>
+      <p class="subtitle">
+        Introduce tus datos para entrar en OEN Banck.
+      </p>
+    </div>
+  <!--FORMULARIO-->
+  <form (submit)="onSubmit($event)" class="form">
+    <!--CAMPO USUARIO -->
+    <div>
+      <label for="usuario" class="field-label">
+        Usuario o DNI/NIE
+          <span class="field-required">
+            *
+          </span>
+      </label>
+      <div class="field-box">
+        <svg class="field-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501
+          20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+        </svg>
+          <input
+            id="usuario"
+            type="text"
+            placeholder=""
+            [value]="usuario()"
+            (input)="usuario.set($any($event.target).value)"
+            class="field-input"
+          />
+      </div>
+    </div>
+    <!--CAMPO DE CONTRASEÑA-->
+    <div>
+      <label for="password" class="field-label">
+        Contraseña
+        <span class="field-required">
+          *
+        </span>
+      </label>
+      <div class="field-box">
+      <!--ICONO DE CANDADO-->
+      <svg class="field-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0
+        2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+      </svg>
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          [value]="password()"
+          (input)="password.set($any($event.target).value)"
+          class="field-input"
+        />
+        <!--BOTON DE OJO CONTRASEÑA PARA VER Y OCULTAR LA CONTRASEÑA-->
+        <button type="button" (click)="togglePassword()" class="field-toggle"
+        [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+        @if (showPassword()) {
+          <!-- Contraseña: ojo -->
+          <svg class="field-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0
+            8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          } @else {
+            <!-- Contraseña oculta: ojo tachado -->
+          <svg class="field-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+          </svg>
+          }
+        </button>
+      </div>
+      <!--ENLACE DE RECUPERAR CONTRASEÑA-->
+      <div class="forgot">
+        <a href="#" class="link-muted">
+          ¿Has olvidado tu contraseña?
+        </a>
+      </div>
+    </div>
+    <!--BOTON ENTRAR-->
+    @if (mensajeError()) {
+      <p class="form-error" role="alert">
+        {{ mensajeError() }}
+      </p>
+    }
+    <button
+      type="submit"
+      class="btn-entrar"
+      [disabled]="loginPending()">
+        <span>
+          {{ loginPending() ? 'Accediendo...' : 'Entrar' }}
+        </span>
+    </button>
+  </form>
+  <!--FRASE DE AUN NO ERES CLIENTE-->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-text">¿Aún no eres cliente?</span>
+    <div class="divider-line"></div>
+  </div>
+  <!--BOTON DE HACERCE CLIENTE-->
+  <button
+    type="button"
+    class="btn-hazte-cliente">
+      Hazte cliente
+  </button>
+
+  <div class="security-note">
+    <svg class="security-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959
+      11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622
+      0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+    </svg>
+    <p>
+      Conexión cifrada. Nunca te pediremos tus claves por email o SMS.
+    </p>
+  </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-links">
+    <span>© 2026 OEN Bank</span>
+    <a href="#" class="footer-link">Privacidad</a>
+    <a href="#" class="footer-link">Seguridad</a>
+    <a href="#" class="footer-link">Accesibilidad</a>
+  </div>
+</footer>
+</div>

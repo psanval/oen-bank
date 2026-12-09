@@ -5,6 +5,9 @@ backend/target/
 frontend/node_modules/
 frontend/dist/
 frontend/.angular/
+frontend/login/node_modules/
+frontend/login/dist/
+frontend/login/.angular/
 
 # Local environment and IDE files
 .env
