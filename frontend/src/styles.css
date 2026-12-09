@@ -1,7 +1,15 @@
 @import "tailwindcss";
+@import "./styles/materials/glass-tokens.css";
+@import "./styles/materials/glass.css";
 
 body {
   margin: 0;
   color: #202124;
   background: #f7f8fa;
 }
+
+[data-theme="dark"] body {
+  color: #e4edf5;
+  background: #0c1926;
+}
+

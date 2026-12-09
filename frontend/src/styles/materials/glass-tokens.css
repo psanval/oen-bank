@@ -1,0 +1,167 @@
+:root {
+  --oen-brand-hue: 248;
+  --oen-brand-chroma: 0.064;
+
+  --oen-brand-50: oklch(0.975 0.008 var(--oen-brand-hue));
+  --oen-brand-100: oklch(0.945 0.018 var(--oen-brand-hue));
+  --oen-brand-200: oklch(0.895 0.032 var(--oen-brand-hue));
+  --oen-brand-300: oklch(0.83 0.046 var(--oen-brand-hue));
+  --oen-brand-400: oklch(0.755 0.057 var(--oen-brand-hue));
+  --oen-brand-500: oklch(0.663 var(--oen-brand-chroma) var(--oen-brand-hue));
+  --oen-brand-600: oklch(0.56 0.064 var(--oen-brand-hue));
+  --oen-brand-700: oklch(0.5 0.062 var(--oen-brand-hue));
+  --oen-brand-800: oklch(0.4 0.054 var(--oen-brand-hue));
+  --oen-brand-900: oklch(0.3 0.045 var(--oen-brand-hue));
+  --oen-brand-950: oklch(0.21 0.035 var(--oen-brand-hue));
+
+  --oen-red-light: oklch(0.46 0.17 25);
+  --oen-red-dark: oklch(0.78 0.12 22);
+  --oen-green-light: oklch(0.5 0.11 158);
+  --oen-green-dark: oklch(0.8 0.12 160);
+
+  --oen-radius-sm: 0.625rem;
+  --oen-radius-md: 0.875rem;
+  --oen-radius-lg: 1.25rem;
+  --oen-radius-xl: 1.75rem;
+  --oen-radius-2xl: 2.25rem;
+  --oen-radius-full: 9999px;
+
+  --oen-duration-instant: 90ms;
+  --oen-duration-fast: 160ms;
+  --oen-duration-base: 240ms;
+  --oen-duration-slow: 380ms;
+  --oen-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --oen-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  --glass-radius-surface: var(--oen-radius-lg);
+  --glass-radius-control: var(--oen-radius-md);
+  --glass-radius-card: var(--oen-radius-xl);
+  --glass-radius-pill: var(--oen-radius-full);
+
+  --glass-motion-hover: var(--oen-duration-fast) var(--oen-ease-standard);
+  --glass-motion-state: var(--oen-duration-base) var(--oen-ease-standard);
+  --glass-press-scale: 0.975;
+  --glass-hover-lift: -1px;
+  --glass-focus-width: 2px;
+  --glass-focus-offset: 3px;
+
+  --glass-clear-blur: 2px;
+  --glass-clear-saturation: 1.25;
+
+  --glass-soft-alpha: 0.13;
+  --glass-soft-blur: 7px;
+  --glass-soft-saturation: 1.6;
+
+  --glass-frosted-alpha: 0.26;
+  --glass-frosted-blur: 11px;
+  --glass-frosted-saturation: 1.5;
+
+  --glass-tinted-alpha: 0.34;
+  --glass-tinted-blur: 8px;
+  --glass-tinted-saturation: 1.7;
+
+  --glass-solid-alpha: 0.86;
+  --glass-solid-blur: 28px;
+  --glass-solid-saturation: 1.3;
+
+  --glass-clear-contrast: 1;
+  --glass-soft-contrast: 0.85;
+  --glass-frosted-contrast: 0.62;
+  --glass-tinted-contrast: 0.85;
+  --glass-solid-contrast: 0.55;
+
+  --glass-bevel: 14px;
+  --glass-curvature: 0.82;
+  --glass-depth: 3px;
+  --glass-refraction: 16px;
+  --glass-specular: 1;
+  --glass-intensity: 1;
+  --glass-alpha-floor: 0;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  :root {
+    --glass-soft-blur: 6px;
+    --glass-frosted-blur: 12px;
+    --glass-tinted-blur: 7px;
+    --glass-solid-blur: 18px;
+  }
+}
+
+
+:root,
+[data-theme='light'] {
+  --glass-tint: oklch(0.9 0.04 var(--oen-brand-hue));
+  --glass-clear-alpha: 0.06;
+  --glass-tint-brand: var(--oen-brand-300);
+  --glass-alpha-scale: 1;
+  --glass-clear-brightness: 1.02;
+  --glass-soft-brightness: 1.08;
+  --glass-frosted-brightness: 1.27;
+  --glass-tinted-brightness: 1.08;
+  --glass-solid-brightness: 1.3;
+
+  --glass-light-color: oklch(1 0 0);
+  --glass-edge-color: oklch(0.82 0.07 var(--oen-brand-hue) / 0.5);
+  --glass-wall-color: oklch(0.82 0.06 var(--oen-brand-hue) / 0.75);
+  --glass-shade-color: oklch(0.42 0.05 var(--oen-brand-hue) / 0.45);
+  --glass-shadow-color: 0.5 0.07 var(--oen-brand-hue);
+  --glass-shadow-strength: 1;
+
+  --glass-brand: var(--oen-brand-500);
+  --glass-danger: var(--oen-red-light);
+  --glass-success: var(--oen-green-light);
+  --glass-focus-color: var(--oen-brand-800);
+  --glass-focus-halo: oklch(1 0 0 / 0.85);
+  --glass-accent: var(--oen-brand-500);
+  --glass-accent-hover: var(--oen-brand-400);
+  --glass-on-accent: var(--oen-brand-950);
+  --glass-on-danger: oklch(1 0 0);
+  --glass-danger-glass: var(--glass-danger);
+  --glass-danger-label: var(--glass-on-danger);
+}
+
+[data-theme='dark'] {
+  --glass-tint: oklch(0.38 0.05 252);
+  --glass-clear-alpha: 0.1;
+  --glass-tint-brand: var(--oen-brand-600);
+  --glass-alpha-scale: 1.15;
+  --glass-clear-brightness: 0.94;
+  --glass-soft-brightness: 0.82;
+  --glass-frosted-brightness: 0.64;
+  --glass-tinted-brightness: 0.75;
+  --glass-solid-brightness: 0.52;
+
+  --glass-light-color: oklch(0.97 0.02 var(--oen-brand-hue));
+  --glass-edge-color: oklch(0.66 0.08 var(--oen-brand-hue) / 0.42);
+  --glass-wall-color: oklch(0.62 0.06 var(--oen-brand-hue) / 0.5);
+  --glass-shade-color: oklch(0.04 0.015 252 / 0.65);
+  --glass-shadow-color: 0.05 0.02 252;
+  --glass-shadow-strength: 2;
+
+  --glass-brand: var(--oen-brand-400);
+  --glass-danger: var(--oen-red-dark);
+  --glass-success: var(--oen-green-dark);
+  --glass-focus-color: var(--oen-brand-200);
+  --glass-focus-halo: oklch(0.15 0.03 252 / 0.9);
+  --glass-accent: var(--oen-brand-700);
+  --glass-accent-hover: var(--oen-brand-600);
+  --glass-on-accent: oklch(0.99 0.004 var(--oen-brand-hue));
+  --glass-on-danger: var(--oen-brand-950);
+  --glass-danger-glass: oklch(0.42 0.16 25);
+  --glass-danger-label: oklch(1 0 0);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-transparency='full']) {
+    --glass-alpha-floor: 0.9;
+  }
+}
+@media (prefers-contrast: more) {
+  :root:not([data-transparency='full']) {
+    --glass-alpha-floor: 0.94;
+  }
+}
+:root[data-transparency='reduced'] {
+  --glass-alpha-floor: 0.9;
+}

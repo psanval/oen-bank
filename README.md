@@ -15,6 +15,7 @@ mvn spring-boot:run
 
 API <http://localhost:8080/api/hello>.
 
+
 ## Angular app
 
 En la carpeta raiz:
@@ -26,3 +27,12 @@ npm start
 ```
 
 <http://localhost:4200>.
+
+
+## OEN Liquid Glass
+
+Material visual reutilizable desarrollado con Angular y compatible
+con Tailwind CSS 4.
+
+Se aplica mediante la directiva `oenGlass` y permite utilizar distintas
+variantes de cristal con adaptación automática al modo claro y oscuro.
