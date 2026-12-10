@@ -1,13 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  selector: 'app-login',
+  standalone: true,
+  templateUrl: './login.html',
+  styleUrl: './login.css'
 })
-export class App {
+export class Login {
   protected readonly title = signal('Proyecto-OENBanck-Login');
   showPassword = signal(false);
   usuario = signal('');
