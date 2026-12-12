@@ -7,7 +7,7 @@ import { Component, signal } from '@angular/core';
   styleUrl: './login.css'
 })
 export class Login {
-  protected readonly title = signal('Proyecto-OENBanck-Login');
+  protected readonly title = signal('Proyecto-OENBank-Login');
   showPassword = signal(false);
   usuario = signal('');
   password = signal('');
